@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>똑똑! 수학탐험대 계열성 무한 학습지 생성기</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- ================= 교사용 컨트롤 패널 ================= -->
+  <header class="control-panel no-print">
+    <div class="cp-top">
+      <div>
+        <h1 class="brand-title">
+          🧭 똑똑! 수학탐험대 계열성 학습지
+          <span class="brand-badge">1학년 수·연산 42차시</span>
+        </h1>
+        <p class="brand-sub">함께학습지(2024.7 개정본) 차시 계열성 그대로 · A4 인쇄 &amp; 태블릿 풀이 겸용</p>
+      </div>
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" data-mode="print">🖨️ A4 학습지 인쇄</button>
+        <button type="button" class="mode-btn" data-mode="tablet">📱 태블릿 직접 풀이</button>
+      </div>
+    </div>
+
+    <!-- 학기 탭 (2학년 확장 슬롯 포함) -->
+    <div class="sem-tabs" id="sem-tabs"></div>
+
+    <!-- 단원 선택 -->
+    <div class="unit-pills" id="unit-pills"></div>
+
+    <!-- 차시 선택 -->
+    <div class="lesson-pills" id="lesson-pills"></div>
+
+    <!-- 세부 유형 (모으기·가르기 등) -->
+    <div class="cp-row" id="sub-row" style="display:none;">
+      <span class="cp-label">세부 유형</span>
+      <div class="pill-group" id="sub-pills"></div>
+    </div>
+
+    <!-- 힌트 수준 & 문제 수 -->
+    <div class="cp-row">
+      <span class="cp-label">힌트 수준</span>
+      <div class="pill-group" id="hint-pills"></div>
+      <span id="hint-auto-note" class="hint-auto-note" style="display:none;">마스터 세트 자동 구성</span>
+
+      <span class="cp-label" style="margin-left:8px;">문제 수</span>
+      <div class="pill-group" id="count-pills"></div>
+    </div>
+
+    <!-- 출력 분량 & 학교/이름 -->
+    <div class="cp-row">
+      <span class="cp-label">출력 분량</span>
+      <select id="sel-volume" class="cp-select">
+        <option value="single">📄 1장 (오늘 치)</option>
+        <option value="master3">🎯 단계 마스터 3장 (많음 → 보통 → 없음)</option>
+        <option value="week5">📅 일주일 마스터 5장 (많음2 → 보통2 → 없음1)</option>
+        <option value="repeat5">🔁 같은 레벨 5장 반복</option>
+      </select>
+
+      <input type="text" id="inp-school" class="cp-input" style="width:170px;" value="가덕초등학교 1학년" placeholder="학교/학년/반">
+      <input type="text" id="inp-student" class="cp-input" style="width:136px;" placeholder="학생 이름 (선택)">
+    </div>
+
+    <!-- 옵션 체크박스 & 실행 버튼 -->
+    <div class="cp-row">
+      <label class="cp-check"><input type="checkbox" id="chk-color" checked> 🎨 컬러 인쇄</label>
+      <label class="cp-check"><input type="checkbox" id="chk-example" checked> 💡 보기 박스 포함</label>
+      <label class="cp-check"><input type="checkbox" id="chk-ans"> 📋 교사용 정답지 포함</label>
+      <div class="cp-actions">
+        <button type="button" id="btn-regen" class="btn-action btn-refresh">🔄 새 문제 뽑기</button>
+        <button type="button" id="btn-print" class="btn-action btn-print">🖨️ A4 인쇄 / PDF 저장</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= A4 학습지 출력 영역 ================= -->
+  <main id="print-area" class="pages-container"></main>
+
+  <!-- ================= 태블릿 직접 풀이 영역 ================= -->
+  <section id="tablet-area" class="tablet-shell no-print" style="display:none;"></section>
+</div>
+
+<div id="toast" class="toast no-print"></div>
+
+<script src="js/utils.js"></script>
+<script src="js/curriculum-1-1.js"></script>
+<script src="js/curriculum-1-2.js"></script>
+<script src="js/curriculum-2-placeholder.js"></script>
+<script src="js/renderer-print.js"></script>
+<script src="js/renderer-tablet.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
