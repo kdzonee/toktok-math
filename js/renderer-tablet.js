@@ -153,7 +153,8 @@
         dock.querySelectorAll('[data-digit]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const cur = userState[activeCard].vals[activeSlot] || '';
-            if (cur.length >= 3) return;
+            const maxLen = Math.max(4, String(problems[activeCard].answers[activeSlot] || '').length);
+            if (cur.length >= maxLen) return;
             userState[activeCard].vals[activeSlot] = cur + btn.dataset.digit;
             userState[activeCard].status = 'idle';
             // 자동 채점: 예상 자릿수에 도달했고 단일 슬롯이면 즉시 확인

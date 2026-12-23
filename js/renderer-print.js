@@ -67,7 +67,7 @@
         const items = pg.problems.map((p, i) => {
           const ansText = p.acceptAnySplitOf
             ? `합이 ${p.acceptAnySplitOf} (예: ${p.answers.join(', ')})`
-            : p.answers.join(' / ');
+            : (p.answerDisplay || p.answers.join(' / '));
           return `<div class="ak-item"><span class="ak-no">${U.circledNum(i + 1)}</span><span class="ak-val">${ansText}</span></div>`;
         }).join('');
         return `

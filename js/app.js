@@ -198,7 +198,17 @@
     renderWorkspace();
   }
 
+  function updateBrandBadge() {
+    const badge = document.querySelector('.brand-badge');
+    if (!badge) return;
+    const total = TokTok.semesters.reduce((sum, s) => {
+      return sum + (s.units || []).reduce((uSum, u) => uSum + (u.lessons ? u.lessons.length : 0), 0);
+    }, 0);
+    if (total > 0) badge.textContent = `1·2학년 총 ${total}차시`;
+  }
+
   function init() {
+    updateBrandBadge();
     // 모드 전환
     document.querySelectorAll('.mode-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
